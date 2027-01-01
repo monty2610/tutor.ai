@@ -29,6 +29,17 @@ The JSON goes to standard output and errors go to standard error, so you can sav
 To change how the tutor teaches, edit `SYSTEM_PROMPT`. To change the JSON, edit the classes in
 `schema.py`.
 
+### If you get no plan
+
+While it works, the command logs each request and retry. If it fails, it prints the error and what
+to try. It stops waiting for an attempt after 120 seconds; set `TUTOR_TIMEOUT` in `.env` to change
+that.
+
+```bash
+python -m tutor "Microservice" --debug                                  # every log and the full error
+python -m tutor "Microservice" --model google_genai:gemini-3.8-flash    # try another free model
+```
+
 ### Choosing the AI model
 
 The code does not depend on one AI provider. `TUTOR_MODEL` in `.env` picks the model, written as
