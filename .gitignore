@@ -4,3 +4,11 @@
 
 # LangGraph
 .langgraph_api/
+
+# Secrets and local environment
+.env
+.venv/
+
+# Python
+__pycache__/
+.pytest_cache/
